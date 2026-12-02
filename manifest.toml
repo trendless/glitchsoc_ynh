@@ -7,7 +7,7 @@ name = "Glitch-Soc"
 description.en = "Libre and federated social network, fork of Mastodon"
 description.fr = "Réseau social libre et fédéré, scission de Mastodon"
 
-version = "2026.10.29~ynh1"
+version = "4.7.5~ynh1"
 
 maintainers = []
 
@@ -42,7 +42,7 @@ ram.runtime = "500M"
     ask.fr = "Choisissez la langue de l'application"
     type = "select"
     choices = ["en_EN", "fr_FR"]
-    default = "fr_FR"
+    default = "en_EN"
 
     [install.admin]
     type = "user"
@@ -50,23 +50,14 @@ ram.runtime = "500M"
 [resources]
     [resources.sources]
         [resources.sources.main]
-        url = "https://github.com/glitch-soc/mastodon/archive/c0c4f3228e47f2c4529983b01123917f03803b4f.tar.gz"
-        sha256 = "80b02cdcd16bbbea1edd3f1843dab911272aaef88d805f5134c2436a0d9b8fbb"
-
-        autoupdate.strategy = "latest_github_commit"
-
-        [resources.sources.redis_migration]
-        url = "https://raw.githubusercontent.com/mastodon/redis_namespace_migration/refs/heads/main/rename.rb"
-        sha256 = "3134a5c7e0157ee752f5cb49b942c89480951e94236b03dd1cb3cb1d3afdcdd2"
-        in_subdir = false
-        extract = false
-        rename = "rename.rb"
+        url = "https://github.com/glitch-soc/mastodon/archive/refs/tags/v4.7.5.tar.gz"
+        sha256 = "7e1c4b2ae1255dc74287bcf8756ceb1f811c81d4852b7034d3686585ba9b1403"
+        autoupdate.strategy = "latest_github_release"
 
     [resources.system_user]
     allow_email = true
 
     [resources.install_dir]
-    group = "www-data:r-x"
 
     [resources.permissions]
     main.url = "/"
@@ -82,13 +73,13 @@ ram.runtime = "500M"
     stream.default = 4000
 
     [resources.apt]
-    packages = "libvips42, imagemagick, ffmpeg, libpq-dev, libxml2-dev, libxslt1-dev, file, git, git-core, g++, libprotobuf-dev, protobuf-compiler, pkg-config, gcc, autoconf, bison, build-essential, libssl-dev, libyaml-dev, libreadline6-dev, zlib1g-dev, libncurses5-dev, libffi-dev, libgdbm6, libgdbm-dev, redis-tools, redis-server, postgresql, postgresql-contrib, libidn11-dev, libicu-dev, libjemalloc-dev, curl, apt-transport-https, yarn"
+    packages = "ffmpeg, libvips-tools, libpq-dev, libxml2-dev, libxslt1-dev, file, git, git-core, g++, libprotobuf-dev, protobuf-compiler, pkg-config, gcc, autoconf, bison, build-essential, libssl-dev, libyaml-dev, libreadline6-dev, zlib1g-dev, libncurses5-dev, libffi-dev, libgdbm6, libgdbm-dev, redis-tools, redis-server, postgresql, postgresql-contrib, libidn11-dev, libicu-dev, libjemalloc-dev, curl, apt-transport-https"
 
     [resources.database]
     type = "postgresql"
 
     [resources.nodejs]
-    version = "22"
+    version = "24"
 
     [resources.ruby]
     version = "3.4.5"

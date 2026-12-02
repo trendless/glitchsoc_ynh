@@ -16,11 +16,10 @@ total_memory=$(ynh_get_ram --total)
 swap_needed=0
 
 if [ $total_memory -lt $memory_needed ]; then
-	# Need a minimum of 8Go of memory
 	swap_needed=$(($memory_needed - $total_memory))
 fi
 
-ynh_script_progression "Adding $swap_needed Mo to swap..."
+ynh_script_progression "Adding $swap_needed MB to swap..."
 
 ynh_add_swap --size=$swap_needed
 
@@ -30,6 +29,8 @@ ynh_add_swap --size=$swap_needed
 ynh_script_progression "Restoring the app main directory..."
 
 ynh_restore "$install_dir"
+
+chmod "o+x" "$install_dir"
 
 #=================================================
 # RESTORE THE POSTGRESQL DATABASE
@@ -49,7 +50,6 @@ pushd "$install_dir/live"
 	gem install bundler -v '~> 2.7' --no-document
 	ynh_hide_warnings ynh_exec_as_app LD_PRELOAD=libjemalloc.so bundle install --redownload -j"$(nproc)"
 
-	# This export might be removed in yunohost 12
 	corepack enable
 	yarn install
 popd
